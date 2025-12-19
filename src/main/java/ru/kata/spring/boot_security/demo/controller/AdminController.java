@@ -6,10 +6,9 @@ import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
 import ru.kata.spring.boot_security.demo.model.Role;
 import ru.kata.spring.boot_security.demo.model.User;
-import ru.kata.spring.boot_security.demo.repository.RoleRepository;
 import ru.kata.spring.boot_security.demo.service.AdminService;
-import ru.kata.spring.boot_security.demo.service.CustomUserDetails;
 import ru.kata.spring.boot_security.demo.service.SharedService;
+
 
 import java.util.List;
 
@@ -29,10 +28,10 @@ public class AdminController {
     }
 
     @GetMapping("")
-    public String getAllUsers(@AuthenticationPrincipal CustomUserDetails user, Model model) {
+    public String getAllUsers(@AuthenticationPrincipal User user, Model model) {
         List<User> users = adminService.getAllUsers();
         List<Role> roles = sharedService.findAllRoles();
-        User us = sharedService.findUserById(user.getId());
+        User us =sharedService.findUserById(user.getId());
         model.addAttribute("user", us);
         model.addAttribute("users", users);
         model.addAttribute("roles", roles);

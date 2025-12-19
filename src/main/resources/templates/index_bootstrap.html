@@ -116,7 +116,7 @@
                                             <tbody>
                                             <tr th:each="user : ${users}">
                                                 <td th:text="${user.id}"></td>
-                                                <td th:text="${user.username}"></td>
+                                                <td th:text="${user.userName}"></td>
                                                 <td th:text="${user.lastName}"></td>
                                                 <td th:text="${user.email}"></td>
                                                 <td>
@@ -130,7 +130,7 @@
                                                             data-bs-toggle="modal"
                                                             data-bs-target="#editUserModal"
                                                             th:attr="data-id=${user.id},
-                                                                     data-username=${user.username},
+                                                                     data-username=${user.userName},
                                                                      data-lastname=${user.lastName},
                                                                      data-email=${user.email}">
                                                         Edit
@@ -142,7 +142,7 @@
                                                             data-bs-target="#deleteUserModal"
                                                             th:attr="
                                                                          data-id=${user.id},
-                                                                         data-username=${user.username},
+                                                                         data-username=${user.userName},
                                                                          data-lastname=${user.lastName},
                                                                          data-email=${user.email}">
                                                         Delete
@@ -232,7 +232,7 @@
                                     <tbody>
                                     <tr th:if="${user != null}">
                                         <td th:text="${user.id}"></td>
-                                        <td th:text="${user.username}"></td>
+                                        <td th:text="${user.userName}"></td>
                                         <td th:text="${user.lastName}"></td>
                                         <td th:text="${user.email}"></td>
                                         <td>

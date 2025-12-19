@@ -4,7 +4,7 @@ import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import ru.kata.spring.boot_security.demo.model.User;
-import ru.kata.spring.boot_security.demo.service.CustomUserDetails;
+//import ru.kata.spring.boot_security.demo.service.CustomUserDetails;
 import ru.kata.spring.boot_security.demo.service.SharedService;
 
 
@@ -20,7 +20,7 @@ public class UserController {
     }
 
     @GetMapping("/user")
-    public String showUserPage(@AuthenticationPrincipal CustomUserDetails user, Model model) {
+    public String showUserPage(@AuthenticationPrincipal User user, Model model) {
         User us = sharedService.findUserById(user.getId());
         model.addAttribute("msg", "Страница для USER / ADMIN");
         model.addAttribute("user", us);

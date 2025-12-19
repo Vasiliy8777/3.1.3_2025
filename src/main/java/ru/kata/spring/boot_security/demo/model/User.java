@@ -32,7 +32,6 @@ public class User implements UserDetails {
     public User() {
     }
 
-
     public User(String firstName, String lastName, String email) {
         this.username = firstName;
         this.lastName = lastName;
@@ -71,7 +70,6 @@ public class User implements UserDetails {
         this.email = email;
     }
 
-
     @Override
     public boolean equals(Object o) {
         if (o == null || getClass() != o.getClass()) return false;
@@ -97,7 +95,7 @@ public class User implements UserDetails {
 
     @Override
     public String getUsername() {
-        return this.username;
+        return this.email;
     }
 
     public void setPassword(String password) {
